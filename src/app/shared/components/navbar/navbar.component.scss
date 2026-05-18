@@ -1,0 +1,353 @@
+.bg-dark {
+    background-color: #141313 !important;
+}
+
+
+/* PUSH MENU TO RIGHT */
+.navbar-collapse {
+  justify-content: flex-end;
+}
+
+/* GAP BETWEEN MENU ITEMS */
+// .menu-gap .nav-item {
+  
+//     margin-right:30px;
+// }
+
+
+
+.nav-item {
+  margin-left: 50px;
+  font-weight: 600;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.nav-item a
+{
+  
+//   color: #ffffff !important;
+  color: #ffffff !important;
+
+  
+}
+
+.nav-item.active a
+{
+  
+//   color: #ffffff !important;
+  color: #5cebbb !important;
+
+  
+}
+
+// .nav-link:hover
+// {
+//   color: #50ec5d !important;
+// }
+
+
+/* BRAND */
+.navbar-brand {
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+
+
+/* BRAND TEXT */
+.brand-header {
+  line-height: 1;
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: #fff;
+}
+
+.brand-title span {
+  color: #facc15;
+}
+
+.brand-tagline {
+  font-size: 11px;
+  color: #9ca3af;
+  margin: 2px 0 0;
+}
+
+/* CART */
+.cart-link {
+  position: relative;
+  font-size: 18px;
+}
+
+.cart-badge {
+  position: absolute;
+  top: 0;
+  right: -10px;
+  font-size: 11px;
+}
+
+
+
+/* 🔥 REMOVE ACTIVE LI BACKGROUND */
+.navbar-nav .nav-item.active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* HOVER */
+.navbar-nav .nav-link:hover {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 991px) {
+  /* =========================
+   MOBILE & TABLET MENU
+========================= */
+
+/* COMMON STYLES */
+.mobile-menu {
+  position: fixed;
+  top:0; /* navbar height */
+  left: 0;
+  height: 100vh;
+  width:35vh;
+
+  background: rgba(2, 2, 2, 0.95);
+  padding: 2rem 1.2rem;
+  transform: translateX(-100%);
+  transition: transform 0.35s ease-in-out;
+  z-index: 1040;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+/* NAV LIST */
+.navbar-nav {
+  position: absolute;
+  top: 4rem;
+  left:0;
+}
+
+/* LINKS */
+.nav-link {
+  font-size: 18px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+}
+
+
+
+
+
+
+
+/* ===== Mobile Slide Menu ===== */
+@media (max-width:767px) {
+
+  .mobile-menu {
+    position: fixed;
+    // top: 4.0rem;
+    top:0;
+    left: 0;
+    height: 100vh;
+    width:38vh;
+    background: rgba(2, 2, 2, 0.95);
+    padding: 2rem 1rem;
+
+    transform: translateX(-100%);
+    transition: transform 0.35s ease-in-out;
+    z-index: 1040;
+
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-menu.open {
+    transform: translateX(0);
+  }
+
+  /* NAV LIST */
+    .navbar-nav {
+    position: fixed;
+    top: 4rem;
+    left:0;
+
+    }
+
+
+
+  /* LINKS */
+  .nav-link {
+    font-size: 18px;
+    font-weight: 500;
+    color: #ffffff;
+    
+  }
+}
+
+/* ===== Toggler Icon Above Menu ===== */
+.navbar-toggler {
+  position: relative;
+  z-index: 1050;
+  border: none;
+  color: #ffffff;
+  font-size: 30px;
+  top: -3px;
+  background: transparent;
+  
+}
+
+mat-icon {
+  font-size: 28px;
+}
+
+
+
+
+
+
+
+.cart-link {
+  display: flex;
+  align-items: center;   /* vertical alignment fix */
+  gap: 6px;              /* icon & text gap */
+  position: relative;    /* badge ke liye */
+}
+
+
+/* ICON */
+.cart-mat-icon {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+
+/* TEXT */
+.cart-text {
+  font-size: 15px;
+  line-height:1;
+}
+
+
+/* BADGE */
+.cart-badge {
+  position: absolute;
+  top: 0rem;
+  right: 3.4rem;
+  background: #ff6161;     /* Flipkart red */
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+@media (max-width: 991px) {
+ .cart-badge {
+  position: absolute;
+  top: 0rem;
+  right: 2.7rem;
+  background: #ff6161;     /* Flipkart red */
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+} 
+
+
+
+
+
+
+// ________________________________________________________
+
+
+
+
+// /* ===== Mobile Slide Menu ===== */
+// @media (max-width: 991px) {
+
+//   .mobile-menu {
+//     position: fixed;
+//     top: 0;
+//     left: 0;
+//     height: 150vh;
+//     width: 40vw;
+//     // background: #121212; /* Flipkart style dark bg */
+//      background-color: rgba($color: #020202c5, $alpha: 0.95); /* Translucent dark bg */
+//     padding-top:10px;
+//     transform: translateX(-100%);
+//     transition: transform 0.35s ease-in-out;
+//     z-index: 1040;
+
+//   }
+
+//   .mobile-menu.open {
+//     transform: translateX(0);
+//   }
+
+//   .navbar-nav {
+//     position: absolute;
+//     top: 2rem;
+//     left: 0;
+    
+//   }
+
+//   .nav-item {
+   
+//     position:relative;
+//     top: 30px;
+//     left:0px;
+
+//   }
+
+//   .nav-link {
+//     font-size: 18px;
+//     font-weight: 500;
+//     color: #ffffff;
+//   }
+// }
+
+// /* ===== Toggler Icon Above Menu ===== */
+// .navbar-toggler {
+//     z-index: 1050;
+//     border: none;
+//     color: #ffffff;
+//     font-weight: bold;
+//     font-size: 24px;
+// }
+

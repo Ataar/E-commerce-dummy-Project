@@ -1,0 +1,30 @@
+<div class="product-grid">
+  <div
+    class="product-card"
+    *ngFor="let product of products"
+    [routerLink]="['/product', product.id]"
+  >
+    <!-- DISCOUNT BADGE -->
+    <span class="discount-badge" *ngIf="product.discountPercentage">
+      {{ product.discountPercentage | number:'1.0-0' }}% OFF
+    </span>
+
+    <img [src]="product.thumbnail" alt="{{ product.title }}" />
+
+    <h3 class="title">{{ product.title }}</h3>
+
+    <p class="category">{{ product.category | titlecase }}</p>
+
+    <div class="price-row">
+      <!-- {{ (product.price * 89.58) | currency:'INR':'symbol':'1.2-2' }} -->
+    </div>
+
+    <span
+      class="stock"
+      [class.in]="product.stock > 0"
+      [class.out]="product.stock === 0"
+    >
+      {{ product.stock > 0 ? 'In Stock' : 'Out of Stock' }}
+    </span>
+  </div>
+</div>

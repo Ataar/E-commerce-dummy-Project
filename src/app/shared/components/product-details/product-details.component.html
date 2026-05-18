@@ -1,0 +1,329 @@
+<!-- ================= PRODUCT DETAIL WRAPPER ================= -->
+<div *ngIf="product" class="product-detail">
+
+<!-- ================= TOP SECTION (IMAGE + INFO) ================= -->
+<div class="top-section">
+
+<!-- ========== IMAGE GALLERY SECTION ========== -->
+<div class="gallery">
+
+<!-- MAIN PRODUCT IMAGE -->
+<div class="image-box">
+<img
+[src]="selectedImage || product.thumbnail"
+class="main-img"
+alt="Product image"
+/>
+</div>
+
+<!-- THUMBNAIL IMAGES -->
+<div class="thumbnail-row">
+<div
+class="thumb"
+*ngFor="let img of product.images"
+[class.active]="img === selectedImage"
+(click)="changeImage(img)"
+>
+<img [src]="img" alt="thumbnail" />
+</div>
+</div>
+
+</div>
+<!-- ========== END IMAGE GALLERY ========== -->
+
+
+<!-- ========== PRODUCT INFORMATION SECTION ========== -->
+<div class="info">
+
+<!-- PRODUCT TITLE -->
+<h1>{{ product.title }}</h1>
+
+<!-- PRICE & DISCOUNT -->
+<!-- <p class="price">
+{{(product.price * 89.58) | currency:'INR':'symbol':'1.2-2' }}
+<span class="discount">
+({{ product.discountPercentage }}% OFF)
+</span>
+</p> -->
+
+<p class="price">
+
+  <!-- Discounted Price -->
+  <span class="final-price">
+    {{
+      (product.price * 89.58
+      - (product.price * 89.58 * product.discountPercentage / 100))
+      | currency:'INR':'symbol':'1.2-2'
+    }}
+  </span>
+
+  <!-- Original Price -->
+  <span class="original-price">
+    {{ (product.price * 89.58) | currency:'INR':'symbol':'1.2-2' }}
+  </span>
+
+  <!-- Discount -->
+  <span class="discount">
+    {{ product.discountPercentage }}% OFF
+  </span>
+
+</p>
+
+
+<!-- RATING -->
+<p class="rating">⭐ {{ product.rating }}</p>
+
+<!-- STOCK STATUS -->
+<span class="stock">
+{{ product.availabilityStatus }}
+</span>
+
+
+<!-- ========== ACTION BUTTONS SECTION ========== -->
+<div class="actions">
+
+  <button class="buy-btn" (click)="openPayment()">
+    <mat-icon>bolt</mat-icon>
+   <span>Buy Now</span>
+  </button>
+
+  <button class="buy-btn secondary" style="background:#2563eb" (click)="addToCart(product)" *ngIf="!isenabled">
+    <mat-icon>shopping_cart</mat-icon>
+    Add to Cart
+  </button>
+    
+</div>
+
+
+<div
+  class="payment-overlay"
+  [class.active]="showPayment"
+  *ngIf="showPayment"
+>
+  <div class="payment-card">
+
+    <span class="close-btn" (click)="closePayment()">✖</span>
+
+    <h2>Card Payment</h2>
+
+    <!-- TEMPLATE DRIVEN FORM -->
+    <form #paymentForm="ngForm" (ngSubmit)="payNow(paymentForm)">
+
+  <!-- CARD HOLDER NAME -->
+  <div class="form-group">
+    <input
+      type="text"
+      name="name"
+      ngModel
+      required
+      minlength="6"
+      placeholder="Card Holder Name"
+      #name="ngModel"
+      pattern="^[a-zA-Z\s]+$"
+    >
+    <small *ngIf="name.invalid && name.touched">
+      Name is required (min 6 characters)
+    </small>
+  </div>
+
+  <!-- CARD NUMBER -->
+  <div class="form-group">
+    <input
+      type="text"
+      name="cardNumber"
+      ngModel
+      required
+      pattern="^[0-9]{16}$"
+      maxlength="16"
+      placeholder="Card Number"
+      #cardNumber="ngModel"
+    >
+    <small *ngIf="cardNumber.invalid && cardNumber.touched">
+      Enter a valid 16-digit card number
+    </small>
+  </div>
+
+  <!-- EXPIRY & CVV -->
+  <div class="form-row">
+
+    <!-- EXPIRY -->
+    <div class="form-group">
+      <input
+        type="text"
+        name="expiry"
+        ngModel
+        required
+        pattern="^(0[1-9]|1[0-2])\/[0-9]{2}$"
+        placeholder="MM / YY"
+        #expiry="ngModel"
+      >
+      <small *ngIf="expiry.invalid && expiry.touched">
+        Format should be MM/YY
+      </small>
+    </div>
+
+    <!-- CVV -->
+    <div class="form-group">
+      <input
+        type="password"
+        name="cvv"
+        ngModel
+        required
+        pattern="^[0-9]{3}$"
+        maxlength="3"
+        placeholder="CVV"
+        #cvv="ngModel"
+      >
+      <small *ngIf="cvv.invalid && cvv.touched">
+        CVV must be 3 digits
+      </small>
+    </div>
+
+  </div>
+
+  <!-- PAY BUTTON -->
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    [disabled]="paymentForm.invalid"
+  >
+    Pay Now
+  </button>
+
+</form>
+
+  </div>
+</div>
+
+
+<!-- ========== END ACTION BUTTONS ========== -->
+
+</div>
+<!-- ========== END PRODUCT INFO ========== -->
+
+</div>
+<!-- ================= END TOP SECTION ================= -->
+
+
+<!-- ================= TAB BUTTONS SECTION ================= -->
+<div class="tabs">
+
+<button
+[class.active]="activeTab === 'description'"
+(click)="setTab('description')"
+>
+Description
+</button>
+
+<button
+[class.active]="activeTab === 'reviews'"
+(click)="setTab('reviews')"
+>
+Reviews
+</button>
+
+<button
+[class.active]="activeTab === 'shipping'"
+(click)="setTab('shipping')"
+>
+Shipping & Warranty
+</button>
+
+</div>
+<!-- ================= END TAB BUTTONS ================= -->
+
+
+<!-- ================= TAB CONTENT SECTION ================= -->
+<div class="tab-content">
+
+<!-- DESCRIPTION TAB -->
+<div *ngIf="activeTab === 'description'">
+
+<p class="desc">{{ product.description }}</p>
+
+<ul class="info-list">
+<li><strong>Category:</strong> {{ product.category }}</li>
+<li><strong>Brand:</strong> {{ product.brand }}</li>
+<li><strong>SKU:</strong> {{ product.sku }}</li>
+<li><strong>Weight:</strong> {{ product.weight }} g</li>
+<li><strong>Stock:</strong> {{ product.stock }}</li>
+</ul>
+
+</div>
+
+<!-- REVIEWS TAB -->
+<div *ngIf="activeTab === 'reviews'">
+
+<div *ngFor="let review of product.reviews" class="review">
+<strong>{{ review.reviewerName }}</strong>
+<span>⭐ {{ review.rating }}</span>
+<p>{{ review.comment }}</p>
+</div>
+
+</div>
+
+<!-- SHIPPING & WARRANTY TAB -->
+<div *ngIf="activeTab === 'shipping'">
+
+<p><strong>Shipping:</strong> {{ product.shippingInformation }}</p>
+<p><strong>Warranty:</strong> {{ product.warrantyInformation }}</p>
+<p><strong>Return Policy:</strong> {{ product.returnPolicy }}</p>
+
+</div>
+
+</div>
+<!-- ================= END TAB CONTENT ================= -->
+
+
+<button class="mt-4" mat-raised-button color="primary" (click)="goHome()">
+  <mat-icon class="me-1">arrow_back</mat-icon>
+  Go To Home
+</button>
+
+</div>
+<!-- ================= END PRODUCT DETAIL ================= -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

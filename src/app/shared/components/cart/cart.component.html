@@ -1,0 +1,62 @@
+
+<div class="cart-page" *ngIf="cartItems.length; else empty">
+
+  <h2 class="cart-title text-center">
+    Your Added Cart <span>({{ cartItems.length }} items)</span>
+  </h2>
+
+  <div class="cart-card col-md-6" *ngFor="let item of cartItems">
+
+    <!-- Image -->
+    <div class="img-box">
+      <img [src]="item.product.thumbnail" alt="product" />
+    </div>
+
+    <!-- Details -->
+    <div class="details">
+      <span class="title">{{ item.product.title }}</span>
+
+      
+      
+  <p class="price">
+  Total Price :
+
+  <!-- Discounted Price -->
+  <span class="priceNum">
+    {{
+      (item.product.price * 89.58 - (item.product.price * 89.58 * item.product.discountPercentage / 100))
+      | currency:'INR':'symbol':'1.2-2'
+    }}
+  </span>
+
+  <!-- Actual Price (Strike-through) -->
+  <span class="actual-price">
+    {{ (item.product.price * 89.58) | currency:'INR':'symbol':'1.2-2' }}
+  </span>
+
+  <!-- Discount Percentage -->
+  <span class="discount">
+    ({{ item.product.discountPercentage }}% OFF)
+  </span>
+</p>
+
+
+      <p class="qty">
+        Quantity :
+        <strong>{{ item.quantity }}</strong>
+      </p>
+    </div>
+
+  </div>
+  
+</div>
+
+<!-- EMPTY CART -->
+<ng-template #empty>
+  <div class="empty-cart">
+    <mat-icon>shopping_cart</mat-icon>
+    <h3>Your cart is empty</h3>
+    <p>Add products to see them here</p>
+  </div>
+</ng-template>
+
